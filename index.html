@@ -320,7 +320,7 @@ function renderSal(){
       '<td><input type="number" min="0" step="0.5" value="'+row.days+'" oninput="updSR('+row.id+',\'days\',this.value)" style="width:55px"></td>'+
       '<td style="color:var(--muted)">₹'+dr+'</td>'+
       '<td class="fc">'+(row.name?'₹'+fmt(da):'')+'</td>'+
-      '<td><input type="number" min="0" value="'+row.nights+'" oninput="updSR('+row.id+',\'nights\',this.value)" style="width:45px"></td>'+
+      '<td><input type="number" min="0" step="0.5" value="'+row.nights+'" oninput="updSR('+row.id+',\'nights\',this.value)" style="width:45px"></td>'+
       '<td style="color:var(--muted)">₹'+nr+'</td>'+
       '<td class="fc">'+(row.name?'₹'+fmt(na):'')+'</td>'+
       '<td class="fc" style="color:var(--pink)">'+(row.name?'₹'+fmt(tt):'')+'</td>'+
