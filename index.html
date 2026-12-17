@@ -486,7 +486,7 @@ function buildSal(snap){
   var rows=act.map(function(r,i){
     return '<tr style="background:'+(i%2===0?'#fff':'#f0f5ff')+'">'+
       '<td style="text-align:center">'+(i+1)+'</td>'+
-      '<td style="text-align:left;padding-left:8px"><b>'+esc(r.name)+'</b></td>'+
+      '<td class="employee-name" style="text-align:left;padding-left:8px"><b>'+esc(r.name)+'</b></td>'+
       '<td style="text-align:center">'+r.days+'</td>'+
       '<td style="text-align:center">&#8377;'+dr+'</td>'+
       '<td style="text-align:right;padding-right:8px">&#8377;'+fmt(r.days*dr)+'</td>'+
@@ -494,12 +494,13 @@ function buildSal(snap){
       '<td style="text-align:center">&#8377;'+nr+'</td>'+
       '<td style="text-align:right;padding-right:8px">&#8377;'+fmt(r.nights*nr)+'</td>'+
       '<td style="text-align:right;padding-right:8px;font-weight:700;color:#003366">&#8377;'+fmt(r.days*dr+r.nights*nr)+'</td>'+
-      '<td style="min-width:100px;height:38px"></td>'+
+      '<td class="signature-cell"></td>'+
       '</tr>';
   }).join('');
   return '<!DOCTYPE html><html><head><meta charset="UTF-8">'+
   '<style>*{box-sizing:border-box;margin:0;padding:0}'+
   'body{font-family:Arial,sans-serif;font-size:11px;background:#fff;color:#111}'+
+  '@page{size:A4 landscape;margin:0}'+
   '.pw{width:277mm;min-height:190mm;background:#fff;margin:0 auto;padding:10mm;border:2px solid #003366}'+
   '.hdr{background:#003366;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}'+
   '.ht{font-size:15px;font-weight:900;letter-spacing:1px}'+
@@ -507,7 +508,9 @@ function buildSal(snap){
   '.pb{background:#e8eef8;border:1px solid #bcd;padding:5px 12px;font-size:11px;font-weight:700;color:#003366;margin-bottom:10px;display:flex;justify-content:space-between}'+
   'table{width:100%;border-collapse:collapse;font-size:11px}'+
   'th{background:#003366;color:#fff;padding:6px 7px;border:1px solid #003366}'+
-  'td{padding:4px 7px;border:1px solid #ccc}'+
+  'td{padding:8px 7px;border:1px solid #ccc;vertical-align:middle}'+
+  '.employee-name{min-width:110px;overflow-wrap:anywhere}'+
+  '.signature-cell{min-width:100px;height:42px}'+
   '.sr2 td{background:#fff3cd;font-weight:700;border-top:2px solid #f90}'+
   '.cr2 td{background:#fff8e1;font-weight:600}'+
   '.gr2 td{background:#003366;color:#fff;font-weight:900;font-size:12px}'+
@@ -518,7 +521,7 @@ function buildSal(snap){
   '<div class="pb"><span>&#128197; Pay Period: '+period+'</span><span>Day: &#8377;'+dr+' | Night: &#8377;'+nr+'</span></div>'+
   '<table><thead><tr>'+
   '<th style="width:28px">#</th>'+
-  '<th style="text-align:left;padding-left:8px;width:140px">Employee</th>'+
+  '<th style="text-align:left;padding-left:8px">Employee</th>'+
   '<th>Days</th><th>Day Rate</th><th>Day Amt</th>'+
   '<th>Nights</th><th>Night Rate</th><th>Night Amt</th><th>Total Salary</th>'+
   '<th style="width:100px">Employee Signature</th>'+
